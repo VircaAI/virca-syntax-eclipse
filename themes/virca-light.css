@@ -1,0 +1,46 @@
+/* SPDX-License-Identifier: Apache-2.0
+   Copyright (c) 2026 WhaTap Labs */
+/* VIRCA Light — high-contrast colors for a white editor background (.book, .flow, .page).
+   TM4E's default light theme (Solarized Light) is tuned for a beige background and looks faint on white. */
+
+/* Code */
+.comment                 { color: #3F7F5F; font-style: italic; }
+.string                  { color: #A31515; }
+.constant.numeric        { color: #098658; }
+.constant.language       { color: #0000CC; font-weight: bold; }
+.constant.character.escape { color: #B35900; font-weight: bold; }
+.keyword                 { color: #7F0055; font-weight: bold; }
+.keyword.operator        { color: #333333; font-weight: normal; }
+.storage                 { color: #7F0055; font-weight: bold; }
+.variable                { color: #001080; }
+.variable.language       { color: #7F0055; font-weight: bold; }
+.entity.name.function    { color: #795E26; }
+.support.function        { color: #795E26; font-weight: bold; }
+.support.function.page   { color: #6A1B9A; font-weight: bold; }
+.variable.parameter.step-option { color: #B35900; }
+
+/* Template delimiters {% %} {%= %} {%@ %} and the directive */
+.keyword.control.template          { color: #C2185B; font-weight: bold; }
+.keyword.control.directive         { color: #C2185B; font-weight: bold; }
+.storage.type.annotation           { color: #7F0055; font-weight: bold; }
+.string.unquoted.directive-value   { color: #1B5E20; }
+.comment.line.double-slash.actionpage   { color: #3F7F5F; font-style: italic; }
+
+/* Markdown */
+.markup.heading          { color: #0D47A1; font-weight: bold; }
+.punctuation.definition.heading { color: #0D47A1; font-weight: bold; }
+.markup.bold             { color: #000000; font-weight: bold; }
+.markup.italic           { color: #000000; font-style: italic; }
+.markup.inline.raw       { color: #8B2252; }
+.markup.raw              { color: #4A4A4A; }
+.markup.fenced_code      { color: #4A4A4A; }
+.markup.quote            { color: #4A4A4A; font-style: italic; }
+.keyword.other.alert     { color: #B35900; font-weight: bold; }
+.punctuation.definition.list  { color: #B35900; font-weight: bold; }
+.punctuation.separator.table  { color: #6E6E6E; }
+.markup.underline.link   { color: #0645AD; text-decoration: underline; }
+.string.other.link.title { color: #0645AD; }
+.meta.separator          { color: #6E6E6E; }
+
+.editor                  { background-color: #FFFFFF; color: #1F1F1F; }
+.editor.lineHighlight    { background-color: #E8F2FE; }

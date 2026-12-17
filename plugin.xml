@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright (c) 2026 WhaTap Labs -->
+<?eclipse version="3.4"?>
+<!--
+  VIRCA syntax highlighting for Eclipse: TM4E (TextMate grammars) + Generic Editor.
+  No Java code: content types, editor binding, grammars, language configurations only.
+-->
+<plugin>
+
+  <extension point="org.eclipse.core.contenttype.contentTypes">
+    <content-type id="ai.virca.open.book" name="ActionBook"
+                  base-type="org.eclipse.core.runtime.text" priority="high"
+                  file-extensions="book,act" default-charset="UTF-8" />
+    <content-type id="ai.virca.open.flow" name="ActionFlow"
+                  base-type="org.eclipse.core.runtime.text" priority="high"
+                  file-extensions="flow" default-charset="UTF-8" />
+    <content-type id="ai.virca.open.page" name="ActionPage"
+                  base-type="org.eclipse.core.runtime.text" priority="high"
+                  file-extensions="page,actdoc" default-charset="UTF-8" />
+  </extension>
+
+  <!-- "VIRCA Editor": the Generic Editor implementation under its own name and icon
+       (same approach as Eclipse Corrosion's "Rust Editor"). Highlighting still comes from TM4E. -->
+  <extension point="org.eclipse.ui.editors">
+    <editor id="ai.virca.open.editor.VircaEditor"
+            name="VIRCA Editor"
+            icon="icons/virca.png"
+            class="org.eclipse.ui.internal.genericeditor.ExtensionBasedTextEditor"
+            contributorClass="org.eclipse.ui.editors.text.TextEditorActionContributor"
+            default="true">
+      <contentTypeBinding contentTypeId="ai.virca.open.book" />
+      <contentTypeBinding contentTypeId="ai.virca.open.flow" />
+      <contentTypeBinding contentTypeId="ai.virca.open.page" />
+    </editor>
+    <!-- keep "Generic Text Editor" available in Open With -->
+    <editorContentTypeBinding contentTypeId="ai.virca.open.book" editorId="org.eclipse.ui.genericeditor.GenericEditor" />
+    <editorContentTypeBinding contentTypeId="ai.virca.open.flow" editorId="org.eclipse.ui.genericeditor.GenericEditor" />
+    <editorContentTypeBinding contentTypeId="ai.virca.open.page" editorId="org.eclipse.ui.genericeditor.GenericEditor" />
+  </extension>
+
+  <!-- The Generic Editor ties these to its own editor id; repeat them for ours or the editor loses
+       the Editor Presentation tools (block selection Alt+Shift+A, show whitespace, word wrap). -->
+  <extension point="org.eclipse.ui.actionSetPartAssociations">
+    <actionSetPartAssociation targetID="org.eclipse.ui.edit.text.actionSet.presentation">
+      <part id="ai.virca.open.editor.VircaEditor" />
+    </actionSetPartAssociation>
+  </extension>
+
+  <extension point="org.eclipse.tm4e.registry.grammars">
+    <grammar scopeName="source.actionbook" path="syntaxes/actionbook.tmLanguage.json" />
+    <scopeNameContentTypeBinding scopeName="source.actionbook" contentTypeId="ai.virca.open.book" />
+    <grammar scopeName="source.actionflow" path="syntaxes/actionflow.tmLanguage.json" />
+    <scopeNameContentTypeBinding scopeName="source.actionflow" contentTypeId="ai.virca.open.flow" />
+    <grammar scopeName="text.html.markdown.actionpage" path="syntaxes/actionpage.tmLanguage.json" />
+    <scopeNameContentTypeBinding scopeName="text.html.markdown.actionpage" contentTypeId="ai.virca.open.page" />
+  </extension>
+
+  <extension point="org.eclipse.tm4e.languageconfiguration.languageConfigurations">
+    <languageConfiguration contentTypeId="ai.virca.open.book" path="language-configurations/book.language-configuration.json" />
+    <languageConfiguration contentTypeId="ai.virca.open.flow" path="language-configurations/flow.language-configuration.json" />
+    <languageConfiguration contentTypeId="ai.virca.open.page" path="language-configurations/page.language-configuration.json" />
+  </extension>
+
+  <extension point="org.eclipse.tm4e.ui.samples">
+    <sample name="ActionBook Example" path="samples/example.book" scopeName="source.actionbook" />
+    <sample name="ActionFlow Example" path="samples/example.flow" scopeName="source.actionflow" />
+    <sample name="ActionPage Example" path="samples/example.page" scopeName="text.html.markdown.actionpage" />
+  </extension>
+
+  <!-- Colors: our own high-contrast light theme for these grammars only (TM4E's default light
+       theme, Solarized Light, is faint on a white editor). Dark mode keeps TM4E's Dark theme. -->
+  <extension point="org.eclipse.tm4e.ui.themes">
+    <theme id="ai.virca.open.theme.light" name="VIRCA Light" path="themes/virca-light.css" />
+    <themeAssociation themeId="ai.virca.open.theme.light" scopeName="source.actionbook" whenDark="false" />
+    <themeAssociation themeId="ai.virca.open.theme.light" scopeName="source.actionflow" whenDark="false" />
+    <themeAssociation themeId="ai.virca.open.theme.light" scopeName="text.html.markdown.actionpage" whenDark="false" />
+    <themeAssociation themeId="org.eclipse.tm4e.ui.themes.Dark" scopeName="source.actionbook" whenDark="true" />
+    <themeAssociation themeId="org.eclipse.tm4e.ui.themes.Dark" scopeName="source.actionflow" whenDark="true" />
+    <themeAssociation themeId="org.eclipse.tm4e.ui.themes.Dark" scopeName="text.html.markdown.actionpage" whenDark="true" />
+  </extension>
+
+</plugin>

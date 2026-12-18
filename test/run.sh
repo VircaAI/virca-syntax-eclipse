@@ -1,6 +1,5 @@
 #!/usr/bin/env sh
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 WhaTap Labs
 # Tokenize the samples with the plugin grammars using the TM4E engine Eclipse uses, and check scopes.
 # Needs TM4E core and its deps in the Eclipse shared bundle pool (default ~/.p2/pool/plugins).
 set -e

@@ -1,7 +1,7 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: VIRCA Editor (.book, .flow, .page)
-Bundle-Vendor: WhaTap Labs
+Bundle-Vendor: Whatap Global Inc.
 Bundle-SymbolicName: ai.virca.open.editor;singleton:=true
 Bundle-Version: 0.2.0
 Require-Bundle: org.eclipse.tm4e.ui;bundle-version="0.12.0",

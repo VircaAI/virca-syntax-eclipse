@@ -1,6 +1,5 @@
 #!/usr/bin/env sh
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 WhaTap Labs
 # Build the Eclipse plugin jar. Grammars, language configurations and samples are copied from
 # ../virca-syntax-vscode (the single source) so the editors never drift.
 set -e

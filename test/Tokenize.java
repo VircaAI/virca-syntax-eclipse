@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright (c) 2026 WhaTap Labs
 import org.eclipse.tm4e.core.grammar.*;
 import org.eclipse.tm4e.core.registry.*;
 import java.nio.file.*;
